@@ -297,5 +297,64 @@ document.addEventListener('DOMContentLoaded', function() {
                 sidenav.classList.remove('active');
             });
         });
+        
+        // وظيفة تسجيل الخروج
+        const logoutBtn = sidenav.querySelector('.nav-item[href="#"]:last-child');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // إظهار رسالة تأكيد
+                const confirmLogout = confirm('هل أنت متأكد من تسجيل الخروج؟');
+                
+                if (confirmLogout) {
+                    // مسح البيانات المحفوظة
+                    localStorage.removeItem('rememberedUsername');
+                    
+                    // إظهار رسالة نجاح
+                    showLogoutMessage();
+                    
+                    // توجيه المستخدم إلى صفحة تسجيل الدخول
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                }
+            });
+        }
     }
 });
+
+// وظيفة إظهار رسالة تسجيل الخروج
+function showLogoutMessage() {
+    const logoutDiv = document.createElement('div');
+    logoutDiv.className = 'logout-toast';
+    logoutDiv.innerHTML = '<i class="fas fa-sign-out-alt"></i> تم تسجيل الخروج بنجاح!';
+    logoutDiv.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        color: #1a237e;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(26, 35, 126, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 1000;
+        animation: slideInFromRight 0.5s ease;
+        border-right: 4px solid #3949ab;
+        backdrop-filter: blur(10px);
+        font-family: 'Cairo', sans-serif;
+        font-weight: 500;
+    `;
+    
+    document.body.appendChild(logoutDiv);
+    
+    setTimeout(() => {
+        logoutDiv.style.animation = 'slideOutToRight 0.5s ease';
+        setTimeout(() => {
+            logoutDiv.remove();
+        }, 500);
+    }, 1500);
+}
