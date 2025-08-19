@@ -272,3 +272,30 @@ console.log('معلومات تسجيل الدخول التجريبية:');
 console.log('admin / admin123');
 console.log('user / user123');
 console.log('manager / manager123');
+
+// Side Navigation Functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const sidenav = document.getElementById('sidenav');
+    const sidenavToggle = document.getElementById('sidenavToggle');
+    
+    if (sidenavToggle && sidenav) {
+        sidenavToggle.addEventListener('click', function() {
+            sidenav.classList.toggle('active');
+        });
+        
+        // إغلاق sidenav عند النقر خارجه
+        document.addEventListener('click', function(e) {
+            if (!sidenav.contains(e.target) && !sidenavToggle.contains(e.target)) {
+                sidenav.classList.remove('active');
+            }
+        });
+        
+        // إغلاق sidenav عند النقر على أي رابط
+        const navItems = sidenav.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                sidenav.classList.remove('active');
+            });
+        });
+    }
+});

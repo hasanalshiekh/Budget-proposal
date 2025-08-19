@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوظائف المستحدثة - Budget Proposal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* تنسيق خاص بصفحة الوظائف */
+        .job-container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .job-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(26, 35, 126, 0.1);
+        }
+        
+        .job-header h1 {
+            color: #1a237e;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .job-header p {
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .job-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(26, 35, 126, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(26, 35, 126, 0.2);
+        }
+        
+        .job-card h3 {
+            color: #1a237e;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .job-card h3 i {
+            color: #3949ab;
+            font-size: 18px;
+        }
+        
+        .job-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .job-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-active {
+            background: rgba(76, 175, 80, 0.1);
+            color: #4CAF50;
+        }
+        
+        .status-pending {
+            background: rgba(255, 193, 7, 0.1);
+            color: #FFC107;
+        }
+        
+        .status-completed {
+            background: rgba(33, 150, 243, 0.1);
+            color: #2196F3;
+        }
+        
+        .job-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .job-date {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .job-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 35, 126, 0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.9);
+            color: #1a237e;
+            border: 1px solid #1a237e;
+        }
+        
+        .btn-secondary:hover {
+            background: #1a237e;
+            color: white;
+        }
+        
+        .stats-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(26, 35, 126, 0.1);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(26, 35, 126, 0.05), rgba(57, 73, 171, 0.05));
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a237e;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .job-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .job-header h1 {
+                font-size: 24px;
+            }
+            
+            .job-meta {
+                flex-direction: column;
+                gap: 10px;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Side Navigation -->
+    <div class="sidenav" id="sidenav">
+        <div class="sidenav-header">
+            <div class="sidenav-logo">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>نظام الميزانية</h3>
+        </div>
+        
+        <nav class="sidenav-menu">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="job.html" class="nav-item active">
+                <i class="fas fa-briefcase"></i>
+                <span>الوظائف المستحدثة</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-chart-pie"></i>
+                <span>التقارير</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>المستخدمين</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>الإعدادات</span>
+            </a>
+        </nav>
+        
+        <div class="sidenav-footer">
+            <a href="#" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>تسجيل الخروج</span>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Toggle Button -->
+    <button class="sidenav-toggle" id="sidenavToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="job-container">
+        <div class="job-header">
+            <h1><i class="fas fa-briefcase"></i> الوظائف المستحدثة</h1>
+            <p>إدارة وتتبع جميع الوظائف والمهام في نظام الميزانية</p>
+        </div>
+        
+        <div class="stats-section">
+            <h2 style="color: #1a237e; margin-bottom: 20px; text-align: center;">إحصائيات الوظائف</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">وظائف نشطة</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">في الانتظار</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">25</div>
+                    <div class="stat-label">مكتملة</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">معدل الإنجاز</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="job-grid">
+            <div class="job-card">
+                <h3><i class="fas fa-chart-line"></i> تحليل الميزانية الشهرية</h3>
+                <p>إعداد وتحليل تقرير الميزانية الشهرية مع مقارنة الأداء الفعلي بالمخطط</p>
+                <span class="job-status status-active">نشط</span>
+                <div class="job-meta">
+                    <div class="job-date">تاريخ الإنشاء: 15/08/2024</div>
+                    <div class="job-actions">
+                        <a href="#" class="btn btn-primary">عرض التفاصيل</a>
+                        <a href="#" class="btn btn-secondary">تعديل</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="job-card">
+                <h3><i class="fas fa-file-invoice-dollar"></i> إعداد مقترح المشروع الجديد</h3>
+                <p>إعداد مقترح ميزانية شامل للمشروع الجديد مع تحليل التكاليف المتوقعة</p>
+                <span class="job-status status-pending">في الانتظار</span>
+                <div class="job-meta">
+                    <div class="job-date">تاريخ الإنشاء: 12/08/2024</div>
+                    <div class="job-actions">
+                        <a href="#" class="btn btn-primary">عرض التفاصيل</a>
+                        <a href="#" class="btn btn-secondary">تعديل</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="job-card">
+                <h3><i class="fas fa-calculator"></i> حساب التكاليف الإدارية</h3>
+                <p>حساب وتوزيع التكاليف الإدارية على الأقسام المختلفة</p>
+                <span class="job-status status-completed">مكتمل</span>
+                <div class="job-meta">
+                    <div class="job-date">تاريخ الإنشاء: 10/08/2024</div>
+                    <div class="job-actions">
+                        <a href="#" class="btn btn-primary">عرض التفاصيل</a>
+                        <a href="#" class="btn btn-secondary">تعديل</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="job-card">
+                <h3><i class="fas fa-chart-pie"></i> تقرير الأداء المالي</h3>
+                <p>إعداد تقرير شامل عن الأداء المالي للربع الحالي</p>
+                <span class="job-status status-active">نشط</span>
+                <div class="job-meta">
+                    <div class="job-date">تاريخ الإنشاء: 08/08/2024</div>
+                    <div class="job-actions">
+                        <a href="#" class="btn btn-primary">عرض التفاصيل</a>
+                        <a href="#" class="btn btn-secondary">تعديل</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="job-card">
+                <h3><i class="fas fa-coins"></i> مراجعة المصروفات</h3>
+                <p>مراجعة وتحليل جميع المصروفات الشهرية وتصنيفها</p>
+                <span class="job-status status-pending">في الانتظار</span>
+                <div class="job-meta">
+                    <div class="job-date">تاريخ الإنشاء: 05/08/2024</div>
+                    <div class="job-actions">
+                        <a href="#" class="btn btn-primary">عرض التفاصيل</a>
+                        <a href="#" class="btn btn-secondary">تعديل</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="job-card">
+                <h3><i class="fas fa-tasks"></i> تحديث نظام الميزانية</h3>
+                <p>تحديث وتحسين نظام إدارة الميزانية مع إضافة ميزات جديدة</p>
+                <span class="job-status status-completed">مكتمل</span>
+                <div class="job-meta">
+                    <div class="job-date">تاريخ الإنشاء: 01/08/2024</div>
+                    <div class="job-actions">
+                        <a href="#" class="btn btn-primary">عرض التفاصيل</a>
+                        <a href="#" class="btn btn-secondary">تعديل</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
