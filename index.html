@@ -3,14 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تسجيل الدخول - Budget Proposal</title>
+    <title>تسجيل الدخول - هيئة الشارقة للتعليم الخاص</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-<body>
+<body class="login-page">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-logo">
+                <div class="logo-graphic">
+                    <div class="logo-hexagon">
+                        <div class="logo-shape"></div>
+                        <div class="logo-shape"></div>
+                        <div class="logo-shape"></div>
+                        <div class="logo-shape"></div>
+                        <div class="logo-shape"></div>
+                        <div class="logo-shape"></div>
+                    </div>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-text-arabic">هيئة الشارقة للتعليم الخاص</div>
+                    <div class="logo-divider"></div>
+                    <div class="logo-text-english">SHARJAH PRIVATE EDUCATION AUTHORITY</div>
+                </div>
+            </a>
+            
+            <div class="navbar-menu" id="navbarMenu">
+                <a href="index.html" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </a>
+                <a href="job.html" class="nav-link">
+                    <i class="fas fa-briefcase"></i>
+                    <span>الوظائف المستحدثة</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>التقارير</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>المستخدمين</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-cog"></i>
+                    <span>الإعدادات</span>
+                </a>
+            </div>
+            
+            <button class="navbar-toggle" id="navbarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
     <!-- Side Navigation -->
-    <div class="sidenav" id="sidenav">
+    <!-- <div class="sidenav" id="sidenav">
         <div class="sidenav-header">
             <div class="sidenav-logo">
                 <i class="fas fa-chart-line"></i>
@@ -47,12 +97,12 @@
                 <span>تسجيل الخروج</span>
             </a>
         </div>
-    </div>
+    </div> -->
     
     <!-- Toggle Button -->
-    <button class="sidenav-toggle" id="sidenavToggle">
+    <!-- <button class="sidenav-toggle" id="sidenavToggle">
         <i class="fas fa-bars"></i>
-    </button>
+    </button> -->
 
     <div class="login-container">
         <div class="login-card">
@@ -112,5 +162,34 @@
     </div>
     
     <script src="script.js"></script>
+    
+    <script>
+        // Navbar functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbarToggle = document.getElementById('navbarToggle');
+            const navbarMenu = document.getElementById('navbarMenu');
+
+            if (navbarToggle && navbarMenu) {
+                navbarToggle.addEventListener('click', function() {
+                    navbarMenu.classList.toggle('active');
+                });
+
+                // Close navbar when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (!navbarMenu.contains(e.target) && !navbarToggle.contains(e.target)) {
+                        navbarMenu.classList.remove('active');
+                    }
+                });
+
+                // Close navbar when clicking on a link
+                const navLinks = navbarMenu.querySelectorAll('.nav-link');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        navbarMenu.classList.remove('active');
+                    });
+                });
+            }
+        });
+    </script>
 </body>
 </html>

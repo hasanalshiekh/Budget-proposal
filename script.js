@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         
         // وظيفة تسجيل الخروج
-        const logoutBtn = sidenav.querySelector('.nav-item[href="#"]:last-child');
+        const logoutBtn = sidenav.querySelector('.sidenav-footer .nav-item[href="#"]');
         if (logoutBtn) {
             logoutBtn.addEventListener('click', function(e) {
                 e.preventDefault();
