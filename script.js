@@ -304,21 +304,16 @@ document.addEventListener('DOMContentLoaded', function() {
             logoutBtn.addEventListener('click', function(e) {
                 e.preventDefault();
                 
-                // إظهار رسالة تأكيد
-                const confirmLogout = confirm('هل أنت متأكد من تسجيل الخروج؟');
+                // مسح البيانات المحفوظة
+                localStorage.removeItem('rememberedUsername');
                 
-                if (confirmLogout) {
-                    // مسح البيانات المحفوظة
-                    localStorage.removeItem('rememberedUsername');
-                    
-                    // إظهار رسالة نجاح
-                    showLogoutMessage();
-                    
-                    // توجيه المستخدم إلى صفحة تسجيل الدخول
-                    setTimeout(() => {
-                        window.location.href = 'index.html';
-                    }, 1500);
-                }
+                // إظهار رسالة نجاح
+                showLogoutMessage();
+                
+                // توجيه المستخدم إلى صفحة تسجيل الدخول
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
             });
         }
     }
