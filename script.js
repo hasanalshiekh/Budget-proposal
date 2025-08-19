@@ -117,6 +117,7 @@ document.addEventListener('DOMContentLoaded', function() {
             font-size: 12px;
             margin-top: 5px;
             animation: slideDown 0.3s ease;
+            font-weight: 500;
         `;
         
         input.parentNode.parentNode.appendChild(errorDiv);
@@ -141,17 +142,18 @@ document.addEventListener('DOMContentLoaded', function() {
             position: fixed;
             bottom: 20px;
             right: 20px;
-            background: #d4edda;
-            color: #155724;
+            background: rgba(255, 255, 255, 0.95);
+            color: #1a237e;
             padding: 15px 20px;
             border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 12px rgba(26, 35, 126, 0.2);
             display: flex;
             align-items: center;
             gap: 10px;
             z-index: 1000;
             animation: slideInFromRight 0.5s ease;
-            border-right: 4px solid #28a745;
+            border-right: 4px solid #3949ab;
+            backdrop-filter: blur(10px);
         `;
         
         document.body.appendChild(successDiv);
@@ -173,17 +175,18 @@ document.addEventListener('DOMContentLoaded', function() {
             position: fixed;
             bottom: 20px;
             right: 20px;
-            background: #f8d7da;
-            color: #721c24;
+            background: rgba(255, 255, 255, 0.95);
+            color: #e74c3c;
             padding: 15px 20px;
             border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.2);
             display: flex;
             align-items: center;
             gap: 10px;
             z-index: 1000;
             animation: slideInFromRight 0.5s ease;
-            border-right: 4px solid #dc3545;
+            border-right: 4px solid #e74c3c;
+            backdrop-filter: blur(10px);
         `;
         
         document.body.appendChild(errorDiv);
