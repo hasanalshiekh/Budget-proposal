@@ -84,7 +84,6 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // توجيه المستخدم (محاكاة)
             setTimeout(() => {
-                alert('تم تسجيل الدخول بنجاح! سيتم توجيهك إلى لوحة التحكم...');
                 // window.location.href = 'dashboard.html';
             }, 1500);
             
@@ -136,48 +135,64 @@ document.addEventListener('DOMContentLoaded', function() {
     // إظهار رسالة نجاح
     function showSuccessMessage() {
         const successDiv = document.createElement('div');
-        successDiv.className = 'success-message';
+        successDiv.className = 'success-toast';
         successDiv.innerHTML = '<i class="fas fa-check-circle"></i> تم تسجيل الدخول بنجاح!';
         successDiv.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
             background: #d4edda;
             color: #155724;
-            padding: 10px 15px;
+            padding: 15px 20px;
             border-radius: 8px;
-            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
             display: flex;
             align-items: center;
             gap: 10px;
-            animation: slideDown 0.3s ease;
+            z-index: 1000;
+            animation: slideInFromRight 0.5s ease;
+            border-right: 4px solid #28a745;
         `;
         
-        loginForm.insertBefore(successDiv, loginForm.firstChild);
+        document.body.appendChild(successDiv);
         
         setTimeout(() => {
-            successDiv.remove();
+            successDiv.style.animation = 'slideOutToRight 0.5s ease';
+            setTimeout(() => {
+                successDiv.remove();
+            }, 500);
         }, 3000);
     }
 
     // إظهار رسالة خطأ عامة
     function showErrorMessage(message) {
         const errorDiv = document.createElement('div');
-        errorDiv.className = 'general-error-message';
+        errorDiv.className = 'error-toast';
         errorDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
         errorDiv.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
             background: #f8d7da;
             color: #721c24;
-            padding: 10px 15px;
+            padding: 15px 20px;
             border-radius: 8px;
-            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
             display: flex;
             align-items: center;
             gap: 10px;
-            animation: slideDown 0.3s ease;
+            z-index: 1000;
+            animation: slideInFromRight 0.5s ease;
+            border-right: 4px solid #dc3545;
         `;
         
-        loginForm.insertBefore(errorDiv, loginForm.firstChild);
+        document.body.appendChild(errorDiv);
         
         setTimeout(() => {
-            errorDiv.remove();
+            errorDiv.style.animation = 'slideOutToRight 0.5s ease';
+            setTimeout(() => {
+                errorDiv.remove();
+            }, 500);
         }, 5000);
     }
 
@@ -216,19 +231,35 @@ function togglePassword() {
 // إضافة تأثيرات CSS للرسائل
 const style = document.createElement('style');
 style.textContent = `
-    @keyframes slideDown {
+    @keyframes slideInFromRight {
         from {
             opacity: 0;
-            transform: translateY(-10px);
+            transform: translateX(100%);
         }
         to {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes slideOutToRight {
+        from {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        to {
+            opacity: 0;
+            transform: translateX(100%);
         }
     }
     
     .error-message, .success-message, .general-error-message {
         animation: slideDown 0.3s ease;
+    }
+    
+    .success-toast, .error-toast {
+        font-family: 'Cairo', sans-serif;
+        font-weight: 500;
     }
 `;
 document.head.appendChild(style);
