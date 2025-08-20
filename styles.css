@@ -10,7 +10,7 @@ body {
     background: linear-gradient(135deg, #1a237e 0%, #3949ab 50%, #5c6bc0 100%);
     min-height: 100vh;
     direction: rtl;
-    padding-top: 80px; /* Space for fixed navbar */
+    padding-top: 70px; /* Space for fixed navbar */
 }
 
 /* Body styles for login page (no navbar) */
@@ -32,7 +32,7 @@ body.login-page {
     backdrop-filter: blur(20px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.3);
     z-index: 1000;
-    padding: 10px 0;
+    padding: 6px 0;
     box-shadow: 0 4px 20px rgba(26, 35, 126, 0.1);
 }
 
@@ -48,14 +48,14 @@ body.login-page {
 .navbar-logo {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 10px;
     text-decoration: none;
     color: inherit;
 }
 
 .logo-graphic {
-    width: 60px;
-    height: 60px;
+    width: 50px;
+    height: 50px;
     position: relative;
     display: flex;
     align-items: center;
@@ -71,8 +71,8 @@ body.login-page {
 
 .logo-shape {
     position: absolute;
-    width: 30px;
-    height: 20px;
+    width: 25px;
+    height: 16px;
     background: linear-gradient(135deg, #2196F3, #1976D2);
     clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
     transform-origin: center;
@@ -86,14 +86,14 @@ body.login-page {
 }
 
 .logo-shape:nth-child(2) {
-    top: 15px;
+    top: 12px;
     right: 0;
     transform: rotate(60deg);
     background: linear-gradient(135deg, #1565C0, #0D47A1);
 }
 
 .logo-shape:nth-child(3) {
-    bottom: 15px;
+    bottom: 12px;
     right: 0;
     transform: rotate(120deg);
     background: linear-gradient(135deg, #2196F3, #1976D2);
@@ -107,14 +107,14 @@ body.login-page {
 }
 
 .logo-shape:nth-child(5) {
-    bottom: 15px;
+    bottom: 12px;
     left: 0;
     transform: rotate(240deg);
     background: linear-gradient(135deg, #2196F3, #1976D2);
 }
 
 .logo-shape:nth-child(6) {
-    top: 15px;
+    top: 12px;
     left: 0;
     transform: rotate(300deg);
     background: linear-gradient(135deg, #1565C0, #0D47A1);
@@ -123,47 +123,48 @@ body.login-page {
 .logo-text {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 0px;
 }
 
 .logo-text-arabic {
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
     color: #333;
-    line-height: 1.2;
+    line-height: 1.1;
 }
 
 .logo-text-english {
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 500;
     color: #666;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
 }
 
 .logo-divider {
     width: 100%;
     height: 1px;
     background: #333;
-    margin: 2px 0;
+    margin: 0px 0;
 }
 
 .navbar-menu {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 12px;
 }
 
 .navbar-menu a {
     color: #333;
     text-decoration: none;
     font-weight: 500;
-    padding: 8px 16px;
-    border-radius: 8px;
+    padding: 5px 10px;
+    border-radius: 6px;
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
+    font-size: 13px;
 }
 
 .navbar-menu a:hover {
@@ -176,15 +177,23 @@ body.login-page {
     color: #1a237e;
 }
 
+.navbar-menu a i {
+    font-size: 15px;
+}
+
+.navbar-menu a span {
+    font-size: 13px;
+}
+
 .navbar-toggle {
     display: none;
     background: none;
     border: none;
-    font-size: 20px;
+    font-size: 18px;
     color: #333;
     cursor: pointer;
-    padding: 8px;
-    border-radius: 6px;
+    padding: 6px;
+    border-radius: 5px;
     transition: all 0.3s ease;
 }
 
@@ -199,28 +208,28 @@ body.login-page {
     }
     
     .logo-text-arabic {
-        font-size: 14px;
+        font-size: 12px;
     }
     
     .logo-text-english {
-        font-size: 10px;
+        font-size: 8px;
     }
     
     .logo-graphic {
-        width: 50px;
-        height: 50px;
+        width: 45px;
+        height: 45px;
     }
     
     .navbar-menu {
         position: fixed;
-        top: 80px;
+        top: 70px;
         right: -100%;
-        width: 250px;
-        height: calc(100vh - 80px);
+        width: 230px;
+        height: calc(100vh - 70px);
         background: rgba(255, 255, 255, 0.98);
         backdrop-filter: blur(20px);
         flex-direction: column;
-        padding: 20px;
+        padding: 16px;
         transition: right 0.3s ease;
         box-shadow: -5px 0 20px rgba(26, 35, 126, 0.1);
     }
@@ -236,16 +245,20 @@ body.login-page {
 
 @media (max-width: 480px) {
     .logo-text-arabic {
-        font-size: 12px;
+        font-size: 10px;
     }
     
     .logo-text-english {
-        font-size: 9px;
+        font-size: 7px;
     }
     
     .logo-graphic {
-        width: 45px;
-        height: 45px;
+        width: 40px;
+        height: 40px;
+    }
+    
+    .navbar-logo {
+        gap: 6px;
     }
 }
 

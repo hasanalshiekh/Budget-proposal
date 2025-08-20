@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
+
 <body>
     <!-- Navbar -->
     <nav class="navbar">
@@ -30,34 +31,20 @@
                     <div class="logo-text-english">SHARJAH PRIVATE EDUCATION AUTHORITY</div>
                 </div>
             </a>
-            
+
             <div class="navbar-menu" id="navbarMenu">
-                <a href="index.html" class="nav-link">
-                    <i class="fas fa-home"></i>
-                    <span>الرئيسية</span>
+              
+                <a href="basicItems.html" class="nav-link">
+                    <i class="fas fa-list-alt"></i>
+                    <span>البنود الأساسية</span>
                 </a>
                 <a href="job.html" class="nav-link active">
                     <i class="fas fa-briefcase"></i>
                     <span>الوظائف المستحدثة</span>
                 </a>
-                <a href="#" class="nav-link">
-                    <i class="fas fa-chart-pie"></i>
-                    <span>التقارير</span>
-                </a>
-                <a href="#" class="nav-link">
-                    <i class="fas fa-users"></i>
-                    <span>المستخدمين</span>
-                </a>
-                <a href="#" class="nav-link">
-                    <i class="fas fa-cog"></i>
-                    <span>الإعدادات</span>
-                </a>
-                <a href="#" class="nav-link" onclick="logout()">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>تسجيل الخروج</span>
-                </a>
+               
             </div>
-            
+
             <button class="navbar-toggle" id="navbarToggle">
                 <i class="fas fa-bars"></i>
             </button>
@@ -244,6 +231,163 @@
             font-size: 14px;
         }
 
+        /* تنسيق تفاصيل الرأس */
+        .header-details {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(26, 35, 126, 0.1);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .detail-item label {
+            font-weight: 600;
+            color: #1a237e;
+            font-size: 14px;
+        }
+
+        .detail-item span {
+            color: #666;
+            font-size: 16px;
+            padding: 8px 12px;
+            background: rgba(26, 35, 126, 0.05);
+            border-radius: 6px;
+            border: 1px solid rgba(26, 35, 126, 0.1);
+        }
+
+        /* تنسيق قسم الفلتر */
+        .filter-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(26, 35, 126, 0.1);
+        }
+
+        .filter-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-box label {
+            font-weight: 600;
+            color: #1a237e;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .department-select {
+            padding: 10px 15px;
+            border: 1px solid rgba(26, 35, 126, 0.2);
+            border-radius: 8px;
+            background: white;
+            color: #1a237e;
+            font-size: 14px;
+            min-width: 200px;
+            cursor: pointer;
+        }
+
+        .department-select:focus {
+            outline: none;
+            border-color: #3949ab;
+            box-shadow: 0 0 0 2px rgba(57, 73, 171, 0.1);
+        }
+
+        /* تنسيق جدول الوظائف */
+        .table-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(26, 35, 126, 0.1);
+            overflow-x: auto;
+        }
+
+        .jobs-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+        }
+
+        .jobs-table thead th {
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+            padding: 15px 12px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+
+        .jobs-table thead th:first-child {
+            width: 60px;
+            text-align: center;
+        }
+
+        .jobs-table thead th i {
+            margin-left: 8px;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .jobs-table tbody td {
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            text-align: right;
+            font-size: 13px;
+            line-height: 1.5;
+            vertical-align: middle;
+        }
+
+        .jobs-table tbody td:first-child {
+            text-align: center;
+            font-weight: 600;
+            color: #1a237e;
+            background: rgba(26, 35, 126, 0.05);
+        }
+
+        .jobs-table tbody tr:nth-child(even) {
+            background-color: rgba(26, 35, 126, 0.02);
+        }
+
+        .jobs-table tbody tr:hover {
+            background-color: rgba(26, 35, 126, 0.05);
+            transition: background-color 0.3s ease;
+        }
+
+        .department-dropdown {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            color: #666;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .department-dropdown:focus {
+            outline: none;
+            border-color: #3949ab;
+            box-shadow: 0 0 0 2px rgba(57, 73, 171, 0.1);
+        }
+
         @media (max-width: 768px) {
             .job-grid {
                 grid-template-columns: 1fr;
@@ -258,115 +402,370 @@
                 gap: 10px;
                 align-items: stretch;
             }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .filter-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .department-select {
+                min-width: auto;
+                width: 100%;
+            }
+
+            .table-container {
+                padding: 15px;
+                margin: 0 10px 20px 10px;
+            }
+
+            .jobs-table {
+                font-size: 12px;
+            }
+
+            .jobs-table thead th,
+            .jobs-table tbody td {
+                padding: 8px 6px;
+                font-size: 11px;
+            }
+
+            .department-dropdown {
+                font-size: 11px;
+                padding: 6px 8px;
+            }
         }
     </style>
-</head>
+    </head>
 
-<body>
-    <!-- Side Navigation -->
-    <div class="sidenav" id="sidenav">
-        <div class="sidenav-header">
-            <div class="sidenav-logo">
-                <i class="fas fa-chart-line"></i>
+    <body>
+        <!-- Side Navigation -->
+        <div class="sidenav" id="sidenav">
+            <div class="sidenav-header">
+                <div class="sidenav-logo">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>نظام الميزانية</h3>
             </div>
-            <h3>نظام الميزانية</h3>
+
+            <nav class="sidenav-menu">
+
+                <a href="job.html" class="nav-item active">
+                    <i class="fas fa-briefcase"></i>
+                    <span>الوظائف المستحدثة</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>التقارير</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>المستخدمين</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>الإعدادات</span>
+                </a>
+            </nav>
+
+            <div class="sidenav-footer">
+                <a href="#" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </div>
         </div>
 
-        <nav class="sidenav-menu">
+        <!-- Toggle Button -->
+        <button class="sidenav-toggle" id="sidenavToggle">
+            <i class="fas fa-bars"></i>
+        </button>
 
-            <a href="job.html" class="nav-item active">
-                <i class="fas fa-briefcase"></i>
-                <span>الوظائف المستحدثة</span>
-            </a>
-            <a href="#" class="nav-item">
-                <i class="fas fa-chart-pie"></i>
-                <span>التقارير</span>
-            </a>
-            <a href="#" class="nav-item">
-                <i class="fas fa-users"></i>
-                <span>المستخدمين</span>
-            </a>
-            <a href="#" class="nav-item">
-                <i class="fas fa-cog"></i>
-                <span>الإعدادات</span>
-            </a>
-        </nav>
+        <div class="job-container">
+            <!-- Header Details Section -->
+            <div class="header-details">
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <label>اسم الادارة:</label>
+                        <span>0</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>رقم البند:</label>
+                        <span>-</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>اسم البند:</label>
+                        <span>الوظائف المستحدثة</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>الوصف:</label>
+                        <span>الوظائف المستحدثة</span>
+                    </div>
+                </div>
+            </div>
 
-        <div class="sidenav-footer">
-            <a href="#" class="nav-item">
-                <i class="fas fa-sign-out-alt"></i>
-                <span>تسجيل الخروج</span>
-            </a>
-        </div>
-    </div>
+            <!-- Department Filter Section -->
+            <div class="filter-section">
+                <div class="filter-box">
+                    <label>الادارة المختصة بهذا البند:</label>
+                    <select class="department-select">
+                        <option>جميع الادارات</option>
+                        <option>إدارة الخدمات المساندة</option>
+                        <option>إدارة تقنية المعلومات</option>
+                        <option>إدارة الأمن والسلامة</option>
+                        <option>إدارة الموارد البشرية</option>
+                    </select>
+                </div>
+            </div>
 
-    <!-- Toggle Button -->
-    <button class="sidenav-toggle" id="sidenavToggle">
-        <i class="fas fa-bars"></i>
-    </button>
+            <!-- Jobs Table -->
+            <div class="table-container">
+                <table class="jobs-table">
+                    <thead>
+                        <tr>
+                            <th>م</th>
+                            <th>
+                                <i class="fas fa-sort-down"></i>
+                                اسم القسم
+                            </th>
+                            <th>
+                                <i class="fas fa-sort-down"></i>
+                                المسمى الوظيفي
+                            </th>
+                            <th>الدرجة</th>
+                            <th>سبب استحداث الوظيفية</th>
+                            <th>ملاحظات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>
+                                <select class="department-dropdown">
+                                    <option>اختر القسم</option>
+                                    <option>إدارة الخدمات المساندة</option>
+                                    <option>إدارة تقنية المعلومات</option>
+                                    <option>إدارة الأمن والسلامة</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>
+                                <select class="department-dropdown">
+                                    <option>اختر القسم</option>
+                                    <option>إدارة الخدمات المساندة</option>
+                                    <option>إدارة تقنية المعلومات</option>
+                                    <option>إدارة الأمن والسلامة</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>
+                                <select class="department-dropdown">
+                                    <option>اختر القسم</option>
+                                    <option>إدارة الخدمات المساندة</option>
+                                    <option>إدارة تقنية المعلومات</option>
+                                    <option>إدارة الأمن والسلامة</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>
+                                <select class="department-dropdown">
+                                    <option>اختر القسم</option>
+                                    <option>إدارة الخدمات المساندة</option>
+                                    <option>إدارة تقنية المعلومات</option>
+                                    <option>إدارة الأمن والسلامة</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>
+                                <select class="department-dropdown">
+                                    <option>اختر القسم</option>
+                                    <option>إدارة الخدمات المساندة</option>
+                                    <option>إدارة تقنية المعلومات</option>
+                                    <option>إدارة الأمن والسلامة</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>
+                                <select class="department-dropdown">
+                                    <option>اختر القسم</option>
+                                    <option>إدارة الخدمات المساندة</option>
+                                    <option>إدارة تقنية المعلومات</option>
+                                    <option>إدارة الأمن والسلامة</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>
+                                <select class="department-dropdown">
+                                    <option>اختر القسم</option>
+                                    <option>إدارة الخدمات المساندة</option>
+                                    <option>إدارة تقنية المعلومات</option>
+                                    <option>إدارة الأمن والسلامة</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>
+                                <select class="department-dropdown">
+                                    <option>اختر القسم</option>
+                                    <option>إدارة الخدمات المساندة</option>
+                                    <option>إدارة تقنية المعلومات</option>
+                                    <option>إدارة الأمن والسلامة</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>
+                                <select class="department-dropdown">
+                                    <option>اختر القسم</option>
+                                    <option>إدارة الخدمات المساندة</option>
+                                    <option>إدارة تقنية المعلومات</option>
+                                    <option>إدارة الأمن والسلامة</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>
+                                <select class="department-dropdown">
+                                    <option>اختر القسم</option>
+                                    <option>إدارة الخدمات المساندة</option>
+                                    <option>إدارة تقنية المعلومات</option>
+                                    <option>إدارة الأمن والسلامة</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td>
+                                <select class="department-dropdown">
+                                    <option>اختر القسم</option>
+                                    <option>إدارة الخدمات المساندة</option>
+                                    <option>إدارة تقنية المعلومات</option>
+                                    <option>إدارة الأمن والسلامة</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
-    <div class="job-container">
-        <div class="job-header">
-            <h1><i class="fas fa-briefcase"></i> الوظائف المستحدثة</h1>
-            <p>إدارة وتتبع جميع الوظائف والمهام في نظام الميزانية</p>
-        </div>
 
-     
 
-    <script src="script.js"></script>
-    <script>
-        // وظائف خاصة بصفحة الوظائف
-        document.addEventListener('DOMContentLoaded', function () {
-            const sidenav = document.getElementById('sidenav');
-            const sidenavToggle = document.getElementById('sidenavToggle');
+            <script src="script.js"></script>
+            <script>
+                // وظائف خاصة بصفحة الوظائف
+                document.addEventListener('DOMContentLoaded', function () {
+                    const sidenav = document.getElementById('sidenav');
+                    const sidenavToggle = document.getElementById('sidenavToggle');
 
-            if (sidenavToggle && sidenav) {
-                sidenavToggle.addEventListener('click', function () {
-                    sidenav.classList.toggle('active');
-                });
+                    if (sidenavToggle && sidenav) {
+                        sidenavToggle.addEventListener('click', function () {
+                            sidenav.classList.toggle('active');
+                        });
 
-                // إغلاق sidenav عند النقر خارجه
-                document.addEventListener('click', function (e) {
-                    if (!sidenav.contains(e.target) && !sidenavToggle.contains(e.target)) {
-                        sidenav.classList.remove('active');
+                        // إغلاق sidenav عند النقر خارجه
+                        document.addEventListener('click', function (e) {
+                            if (!sidenav.contains(e.target) && !sidenavToggle.contains(e.target)) {
+                                sidenav.classList.remove('active');
+                            }
+                        });
+
+                        // إغلاق sidenav عند النقر على أي رابط
+                        const navItems = sidenav.querySelectorAll('.nav-item');
+                        navItems.forEach(item => {
+                            item.addEventListener('click', function () {
+                                sidenav.classList.remove('active');
+                            });
+                        });
+
+                        // وظيفة تسجيل الخروج
+                        const logoutBtn = sidenav.querySelector('.nav-item[href="#"]:last-child');
+                        if (logoutBtn) {
+                            logoutBtn.addEventListener('click', function (e) {
+                                e.preventDefault();
+
+                                // مسح البيانات المحفوظة
+                                localStorage.removeItem('rememberedUsername');
+
+                                // إظهار رسالة نجاح
+                                showLogoutMessage();
+
+                                // توجيه المستخدم إلى صفحة تسجيل الدخول
+                                setTimeout(() => {
+                                    window.location.href = 'index.html';
+                                }, 1500);
+                            });
+                        }
                     }
                 });
 
-                // إغلاق sidenav عند النقر على أي رابط
-                const navItems = sidenav.querySelectorAll('.nav-item');
-                navItems.forEach(item => {
-                    item.addEventListener('click', function () {
-                        sidenav.classList.remove('active');
-                    });
-                });
-
-                // وظيفة تسجيل الخروج
-                const logoutBtn = sidenav.querySelector('.nav-item[href="#"]:last-child');
-                if (logoutBtn) {
-                    logoutBtn.addEventListener('click', function (e) {
-                        e.preventDefault();
-
-                        // مسح البيانات المحفوظة
-                        localStorage.removeItem('rememberedUsername');
-
-                        // إظهار رسالة نجاح
-                        showLogoutMessage();
-
-                        // توجيه المستخدم إلى صفحة تسجيل الدخول
-                        setTimeout(() => {
-                            window.location.href = 'index.html';
-                        }, 1500);
-                    });
-                }
-            }
-        });
-
-        // وظيفة إظهار رسالة تسجيل الخروج
-        function showLogoutMessage() {
-            const logoutDiv = document.createElement('div');
-            logoutDiv.className = 'logout-toast';
-            logoutDiv.innerHTML = '<i class="fas fa-sign-out-alt"></i> تم تسجيل الخروج بنجاح!';
-            logoutDiv.style.cssText = `
+                // وظيفة إظهار رسالة تسجيل الخروج
+                function showLogoutMessage() {
+                    const logoutDiv = document.createElement('div');
+                    logoutDiv.className = 'logout-toast';
+                    logoutDiv.innerHTML = '<i class="fas fa-sign-out-alt"></i> تم تسجيل الخروج بنجاح!';
+                    logoutDiv.style.cssText = `
                 position: fixed;
                 bottom: 20px;
                 right: 20px;
@@ -386,19 +785,19 @@
                 font-weight: 500;
             `;
 
-            document.body.appendChild(logoutDiv);
+                    document.body.appendChild(logoutDiv);
 
-            setTimeout(() => {
-                logoutDiv.style.animation = 'slideOutToRight 0.5s ease';
-                setTimeout(() => {
-                    logoutDiv.remove();
-                }, 500);
-            }, 1500);
-        }
+                    setTimeout(() => {
+                        logoutDiv.style.animation = 'slideOutToRight 0.5s ease';
+                        setTimeout(() => {
+                            logoutDiv.remove();
+                        }, 500);
+                    }, 1500);
+                }
 
-        // إضافة تأثيرات CSS للرسائل
-        const style = document.createElement('style');
-        style.textContent = `
+                // إضافة تأثيرات CSS للرسائل
+                const style = document.createElement('style');
+                style.textContent = `
             @keyframes slideInFromRight {
                 from {
                     opacity: 0;
@@ -421,49 +820,49 @@
                 }
             }
         `;
-        document.head.appendChild(style);
+                document.head.appendChild(style);
 
-        // Navbar functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const navbarToggle = document.getElementById('navbarToggle');
-            const navbarMenu = document.getElementById('navbarMenu');
+                // Navbar functionality
+                document.addEventListener('DOMContentLoaded', function () {
+                    const navbarToggle = document.getElementById('navbarToggle');
+                    const navbarMenu = document.getElementById('navbarMenu');
 
-            if (navbarToggle && navbarMenu) {
-                navbarToggle.addEventListener('click', function() {
-                    navbarMenu.classList.toggle('active');
-                });
+                    if (navbarToggle && navbarMenu) {
+                        navbarToggle.addEventListener('click', function () {
+                            navbarMenu.classList.toggle('active');
+                        });
 
-                // Close navbar when clicking outside
-                document.addEventListener('click', function(e) {
-                    if (!navbarMenu.contains(e.target) && !navbarToggle.contains(e.target)) {
-                        navbarMenu.classList.remove('active');
+                        // Close navbar when clicking outside
+                        document.addEventListener('click', function (e) {
+                            if (!navbarMenu.contains(e.target) && !navbarToggle.contains(e.target)) {
+                                navbarMenu.classList.remove('active');
+                            }
+                        });
+
+                        // Close navbar when clicking on a link
+                        const navLinks = navbarMenu.querySelectorAll('.nav-link');
+                        navLinks.forEach(link => {
+                            link.addEventListener('click', function () {
+                                navbarMenu.classList.remove('active');
+                            });
+                        });
                     }
                 });
 
-                // Close navbar when clicking on a link
-                const navLinks = navbarMenu.querySelectorAll('.nav-link');
-                navLinks.forEach(link => {
-                    link.addEventListener('click', function() {
-                        navbarMenu.classList.remove('active');
-                    });
-                });
-            }
-        });
+                // Logout function for navbar
+                function logout() {
+                    // Clear stored data
+                    localStorage.removeItem('rememberedUsername');
 
-        // Logout function for navbar
-        function logout() {
-            // Clear stored data
-            localStorage.removeItem('rememberedUsername');
+                    // Show success message
+                    showLogoutMessage();
 
-            // Show success message
-            showLogoutMessage();
-
-            // Redirect to login page
-            setTimeout(() => {
-                window.location.href = 'index.html';
-            }, 1500);
-        }
-    </script>
-</body>
+                    // Redirect to login page
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                }
+            </script>
+    </body>
 
 </html>

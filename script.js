@@ -82,9 +82,9 @@ document.addEventListener('DOMContentLoaded', function() {
             // إظهار رسالة نجاح
             showSuccessMessage();
             
-            // توجيه المستخدم إلى صفحة الوظائف
+            // توجيه المستخدم إلى صفحة البنود الأساسية
             setTimeout(() => {
-                window.location.href = 'job.html';
+                window.location.href = 'basicItems.html';
             }, 1500);
             
         } else {
